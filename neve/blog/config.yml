@@ -31,6 +31,7 @@ tree:
         posts:
           - posts/math/optimization/lagrangian-duality.md
           - posts/math/optimization/gradient-descent.md
+          - posts/math/optimization/alternating-projections.md
       - name: philosophy
         posts:
           - posts/math/philosophy/mathematics-and-distinguishability.md
@@ -55,6 +56,12 @@ tree:
       - posts/terminal/favourite-tui-tools.md
 
 posts:
+  - file: posts/math/optimization/alternating-projections.md
+    date: 2026-11-27
+    title: "Alternating Projections: Combining Simple Constraints"
+    authors: [sampad]
+    tags: [math, optimization, linear-algebra, convex-analysis, inverse-problems]
+    summary: Sparse PSD matrices, iterative SVD, and structured signal recovery through the geometry of alternating projections.
   - file: posts/math/linear-algebra/tensor-multiplications.md
     date: 2026-11-03
     title: Understanding Tensor Multiplications

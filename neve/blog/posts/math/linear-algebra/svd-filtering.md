@@ -456,6 +456,8 @@ $$
 
 ### SVD Filtering
 
+For a complementary geometric use of SVD truncation, see [Alternating Projections: Combining Simple Constraints](post.html?file=posts/math/optimization/alternating-projections.md). Truncating to the largest $r$ singular values projects a matrix onto the set of matrices of rank at most $r$; alternating this operation with restoration of observed entries gives iterative SVD imputation.
+
 If we compare the solutions with and without regularization for the vanilla MNLS solution to the regularized MNLS above, we observe that both solution can be unified under a finter function on the singular values of $A$. Let the filters $g, g_{\lambda} : \mathbb{R}^+ \to \mathbb{R}$ be defined as 
 
 $$\begin{aligned}

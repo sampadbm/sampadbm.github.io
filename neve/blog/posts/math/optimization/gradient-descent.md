@@ -6,6 +6,8 @@ summary: Proof of convergence for quadratic objective
 authors: [sampad]
 ---
 
+For the connection between projections, fixed-point iteration, and gradient methods, see [Alternating Projections: Combining Simple Constraints](post.html?file=posts/math/optimization/alternating-projections.md).
+
 ### Warmup
 
 Objective is to minimize the quadratic function

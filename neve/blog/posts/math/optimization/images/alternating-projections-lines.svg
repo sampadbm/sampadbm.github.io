@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="355" viewBox="0 0 840 355" role="img" aria-labelledby="title desc">
+<title id="title">Alternating projections between two lines</title>
+<desc id="desc">Four cycles of orthogonal projection from the horizontal line B onto line A and back. A 35 degree angle reduces the initial distance much faster than a 15 degree angle.</desc>
+<rect width="840" height="355" fill="#fff"/>
+<style>text { font-family: Georgia, serif; font-size: 17px; fill: #333; } .heading { font-size: 21px; } .constraint { fill: none; stroke: #8d969b; stroke-width: 1.6; } .step { fill: none; stroke: #2a6580; stroke-width: 1.7; }</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a6580"/></marker></defs>
+<text x="210" y="32" text-anchor="middle" class="heading">Angle 35°</text>
+<path d="M 30.000,265.000 L 385.000,265.000" class="constraint"/>
+<path d="M 30.000,275.503 L 365.000,40.934" class="constraint"/>
+<text x="373" y="40.934">A</text>
+<text x="390" y="271">B</text>
+<circle cx="45" cy="265" r="4" fill="#333"/>
+<text x="38" y="289">0</text>
+<path d="M 315.000,265.000 L 226.173,138.141 L 226.173,265.000" class="step" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M 226.173,265.000 L 166.569,179.877 L 166.569,265.000" class="step" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M 166.569,265.000 L 126.574,207.881 L 126.574,265.000" class="step" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M 126.574,265.000 L 99.737,226.673 L 99.737,265.000" class="step" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+<circle cx="315" cy="265" r="4" fill="#2a6580"/>
+<text x="315" y="289" text-anchor="middle">start</text>
+<circle cx="99.737" cy="265" r="5" fill="#a34e35"/>
+<text x="210" y="330" text-anchor="middle">After 4 cycles: 20.3% of initial distance</text>
+<text x="630" y="32" text-anchor="middle" class="heading">Angle 15°</text>
+<path d="M 450.000,265.000 L 805.000,265.000" class="constraint"/>
+<path d="M 450.000,269.019 L 785.000,179.256" class="constraint"/>
+<text x="793" y="179.256">A</text>
+<text x="810" y="271">B</text>
+<circle cx="465" cy="265" r="4" fill="#333"/>
+<text x="458" y="289">0</text>
+<path d="M 735.000,265.000 L 716.913,197.500 L 716.913,265.000" class="step" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M 716.913,265.000 L 700.038,202.022 L 700.038,265.000" class="step" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M 700.038,265.000 L 684.294,206.240 L 684.294,265.000" class="step" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M 684.294,265.000 L 669.604,210.177 L 669.604,265.000" class="step" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+<circle cx="735" cy="265" r="4" fill="#2a6580"/>
+<text x="735" y="289" text-anchor="middle">start</text>
+<circle cx="669.604" cy="265" r="5" fill="#a34e35"/>
+<text x="630" y="330" text-anchor="middle">After 4 cycles: 75.8% of initial distance</text>
+</svg>
