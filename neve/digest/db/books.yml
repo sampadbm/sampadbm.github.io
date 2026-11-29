@@ -1,1 +1,14 @@
-readings: []
+readings:
+  - date: 2026-11-28
+    category: [Biology, Philosophy of Science]
+    author: Thomas F. Hansen, David Houle, Mihaela Pavličev, Christophe Pélabon (editors)
+    title: "Evolvability: A Unifying Concept in Evolutionary Biology?"
+    url: https://direct.mit.edu/books/oa-edited-volume/5602/EvolvabilityA-Unifying-Concept-in-Evolutionary
+    year: 2023
+    tags: [evolvability, evolution, genetics, developmental-biology, open-access]
+    notes: |
+      **A biological companion to Valiant's computational treatment.** This open-access edited volume brings together quantitative and population genetics, evolutionary developmental biology, systems biology, macroevolution, and philosophy of science. It examines the concept's history and the prospects for a shared language across these fields.
+
+      **Reading question:** How do these different accounts of evolutionary potential relate to the explicit resource constraints in [Valiant's Evolvability](https://people.seas.harvard.edu/~valiant/evolvability-2008.pdf)?
+
+      This orientation is based on the [publisher's overview](https://mitpress.mit.edu/9780262545624/evolvability/); detailed chapter notes are still to come.

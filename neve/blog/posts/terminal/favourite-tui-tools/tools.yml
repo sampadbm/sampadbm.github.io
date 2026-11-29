@@ -44,6 +44,12 @@ tools:
     category: Development
     description: AI coding agents
 
+  - title: OpenResearch
+    category: Development
+    description: a local research workspace with a CLI and desktop app for AI agents to review literature, run experiments, and track results
+    url: https://github.com/alphaXiv/OpenResearch
+    tags: [ai, research, agents]
+
   - title: codesnap
     category: Development
     description: take screenshots of code

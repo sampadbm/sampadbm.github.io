@@ -18,6 +18,7 @@ tree:
           - posts/math/insights/basel-problem-via-parseval.md
       - name: linear-algebra
         posts:
+          - posts/math/linear-algebra/von-neumann-trace-inequality.md
           - posts/math/linear-algebra/tensor-multiplications.md
           - posts/math/linear-algebra/svd-filtering.md
           - posts/math/linear-algebra/spectral-mapping-theorem.md
@@ -56,6 +57,12 @@ tree:
       - posts/terminal/favourite-tui-tools.md
 
 posts:
+  - file: posts/math/linear-algebra/von-neumann-trace-inequality.md
+    date: 2026-11-28
+    title: Von Neumann’s Trace Inequality
+    authors: [sampad]
+    tags: [math, linear-algebra, inequalities, singular-values]
+    summary: A bound on the trace inner product of two matrices in terms of their singular values.
   - file: posts/math/optimization/alternating-projections.md
     date: 2026-11-27
     title: "Alternating Projections: Combining Simple Constraints"

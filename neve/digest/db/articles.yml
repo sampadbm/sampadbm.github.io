@@ -1,4 +1,26 @@
 readings:
+  - date: 2026-11-27
+    category: [Mathematics, Combinatorics]
+    author: Robert Sedgewick and Philippe Flajolet
+    title: Ordinary vs. Exponential Generating Functions
+    url: https://aofa.cs.princeton.edu/30gf/
+    tags: [generating-functions, combinatorics, counting, recurrences, snippet]
+    notes: |
+      **Same sequence, two encodings.** For a sequence `(a_n)`, the ordinary generating function is `A(x) = Σ a_n x^n`; the exponential generating function is `Â(x) = Σ a_n x^n/n!`, with both sums starting at zero. These can be treated as formal power series: their coefficients matter without requiring numerical convergence. Recover `a_n` as the coefficient of `x^n` in the OGF, or as `n!` times that coefficient in the EGF.
+
+      **The useful distinction is labels, not order.** OGFs are natural for integer partitions, coin-change problems, and many unlabeled structures. They also count ordered objects such as words. EGFs are natural for structures built on distinct labels, such as permutations, set partitions, and labeled graphs or trees. Either encoding is available for any sequence; choose the one that simplifies the counting operations.
+
+      **Multiplication reveals why the factorial is there.** For sequences `(a_n)` and `(b_n)`, their product encodes:
+
+      - **OGFs:** `c_n = Σ a_k b_(n−k)`.
+      - **EGFs:** `c_n = Σ binom(n,k) a_k b_(n−k)`.
+
+      Both sums run from `k = 0` to `n`. The OGF product splits the total size between two components. The EGF product additionally chooses **which k of the n labels** go to the first component. The factor arises from `n! / (k!(n−k)!)`; dividing by `n!` makes label allocation automatic.
+
+      **Anchor example.** For `(1,1,1,…)`, the OGF is `1/(1−x)` and the EGF is `e^x`. Squaring them gives coefficients `n+1` in OGF form and `2^n` in EGF form: distributing n identical objects between two named boxes versus assigning n distinct labels to those boxes.
+
+      **Recurrences.** The OGF of `(a_(n+1))` is `(A(x)−a_0)/x`; its EGF is `Â′(x)`. This makes OGFs convenient for shifts and EGFs for differential equations. These are tendencies, not exclusive rules. Factorial normalization can also simplify rapid growth: the sequence `a_n = n!` has EGF `1/(1−x)`.
+
   - date: 2026-07-26
     category: [Psychology, Communication]
     author: Wikipedia contributors

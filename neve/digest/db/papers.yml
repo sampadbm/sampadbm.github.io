@@ -1,4 +1,18 @@
 readings:
+  - date: 2026-11-28
+    category: [Computer Science, Biology]
+    author: Leslie G. Valiant
+    title: Evolvability
+    url: https://people.seas.harvard.edu/~valiant/evolvability-2008.pdf
+    year: 2008
+    tags: [evolvability, computational-learning-theory, pac-learning, evolution, snippet]
+    notes: |
+      **Evolution as constrained learning.** Valiant asks which mechanisms mutation and selection can discover with polynomially bounded populations, samples, and generations. Selection uses aggregate fitness feedback rather than inspecting individual examples to design an update.
+
+      **Learnability does not imply evolvability.** Under the uniform input distribution, monotone Boolean conjunctions and disjunctions are evolvable in this framework, while the class of parity functions is not, despite being PAC learnable. These conclusions depend on the model's restrictions.
+
+      **Read alongside:** [Evolvability: A Unifying Concept in Evolutionary Biology?](https://direct.mit.edu/books/oa-edited-volume/5602/EvolvabilityA-Unifying-Concept-in-Evolutionary), which surveys the broader biological concept.
+
   - date: 2026-09-25
     category: [Psychology, Motivation]
     author: Richard M. Ryan, Edward L. Deci

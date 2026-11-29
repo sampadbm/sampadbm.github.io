@@ -1,5 +1,13 @@
 readings:
   # Papers
+  - date: 2026-11-28
+    category: [Computer Science, Biology]
+    author: Leslie G. Valiant
+    title: Evolvability
+    url: https://people.seas.harvard.edu/~valiant/evolvability-2008.pdf
+    year: 2008
+    tags: [wishlist, paper, evolvability, computational-learning-theory, pac-learning, evolution]
+
   - date: 2026-03-29
     category: [Machine Learning, Mathematics]
     author: Atilim Gunes Baydin, Barak A. Pearlmutter, Alexey Andreyevich Radul, Jeffrey Mark Siskind
@@ -473,6 +481,14 @@ readings:
     tags: [wishlist, article, philosophy, epistemology, consciousness, metaphysics]
 
   # Books
+  - date: 2026-11-28
+    category: [Biology, Philosophy of Science]
+    author: Thomas F. Hansen, David Houle, Mihaela Pavličev, Christophe Pélabon (editors)
+    title: "Evolvability: A Unifying Concept in Evolutionary Biology?"
+    url: https://direct.mit.edu/books/oa-edited-volume/5602/EvolvabilityA-Unifying-Concept-in-Evolutionary
+    year: 2023
+    tags: [wishlist, book, evolvability, evolution, genetics, developmental-biology, open-access]
+
   - date: 2026-03-30
     category: [Mathematics, Psychology]
     author: Jacques Hadamard

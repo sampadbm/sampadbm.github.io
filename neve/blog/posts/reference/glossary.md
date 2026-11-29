@@ -9,6 +9,139 @@ summary: A living collection of technical terms, concepts, and phenomena with sh
 
 Coined by Brian Eno, popularized by Kevin Kelly ([kk.org](https://kk.org/thetechnium/scenius-or-comm/)): the communal equivalent of genius — "the intelligence and intuition of a whole cultural scene" rather than any individual. Exceptional creative output that looks like individual genius is often better explained by the scene: mutual appreciation, rapid exchange of ideas through shared language, collective ownership of success, and enough insulation from outside pressure to let unconventional work survive. Historical examples: the Bloomsbury Group, 1920s Paris, Bell Labs, Xerox PARC, early Silicon Valley. Cannot be manufactured — can only be protected when it emerges.
 
+## Type Theory
+
+The study of **formal systems that classify terms by types**, specifying which expressions are meaningful and how they may be combined. A typing judgment $x:A$ says that $x$ has type $A$. For example, if $f:A\to B$ and $x:A$, then $f(x):B$. Type theory supports programming-language design, formal proofs, and foundations of mathematics. See [Type theory](https://en.wikipedia.org/wiki/Type_theory).
+
+**Types can express structure.** A product type $A\times B$ describes pairs; a function type $A\to B$ describes functions. In **dependent type theory**, types may depend on values: a vector's type can include its length, so an operation's type can enforce compatible dimensions.
+
+**Propositions as types, proofs as terms.** Under the Curry–Howard correspondence, a proposition is represented by a type and a proof by a term inhabiting that type. Implication corresponds to a function: a proof of $P\to Q$ transforms a proof of $P$ into a proof of $Q$. This connection lets proof assistants check proofs through type checking.
+
+There are many type theories, with different rules and expressive power. Some serve as alternatives to set theory as mathematical foundations; a typing judgment is not simply another notation for set membership.
+
+## Evolvability
+
+The **capacity for adaptive evolution**: the ability to generate heritable variation on which natural selection can act to produce adaptation. Fitness describes reproductive success in a particular environment; evolvability concerns the scope for evolutionary change. Genetic diversity alone does not guarantee it. See [Evolvability](https://en.wikipedia.org/wiki/Evolvability).
+
+Two common senses are worth separating: **improving an existing trait** and **acquiring a new function**. An enzyme might readily evolve greater activity on its current substrate yet have little capacity to evolve activity on a different one.
+
+Evolvability depends on the **genotype–phenotype map**: how genetic changes affect traits. Modularity can let one component change without disrupting others. Robustness has a subtler role: buffering mutations can suppress immediate phenotypic variation, but can also allow genetic variation to accumulate and open paths to later innovation. Simply increasing the mutation rate may instead produce more harmful variants.
+
+The concept is relative to the trait, environment, and timescale being considered. It does not imply that evolution anticipates future needs; whether evolvability itself is favored by selection is a separate question. In evolutionary computation, the analogous issue is whether a representation and its variation operators make useful new solutions accessible.
+
+**Computational learning theory.** [Valiant's *Evolvability* (2008)](https://people.seas.harvard.edu/~valiant/evolvability-2008.pdf) formalizes a more specific question: which function classes can mutation and selection learn using polynomially bounded resources and aggregate fitness feedback? This is a constrained form of PAC learning, distinct from the broader biological usage above.
+
+**Further reading.** [*Evolvability: A Unifying Concept in Evolutionary Biology?*](https://direct.mit.edu/books/oa-edited-volume/5602/EvolvabilityA-Unifying-Concept-in-Evolutionary), edited by Hansen, Houle, Pavličev, and Pélabon (2023), brings together biological and philosophical perspectives on the concept.
+
+## Faà di Bruno's Formula
+
+The **higher-order chain rule**: an explicit formula for the $n$th derivative of a composition $f(g(x))$. For scalar $C^n$ functions whose composition is defined, and $n\geq1$,
+
+$$
+\frac{d^n}{dx^n}f(g(x))
+=\sum_{\substack{m_1,\ldots,m_n\geq0\\m_1+2m_2+\cdots+nm_n=n}}
+\frac{n!}{m_1!\cdots m_n!}
+f^{(m_1+\cdots+m_n)}(g(x))
+\prod_{j=1}^n\left(\frac{g^{(j)}(x)}{j!}\right)^{m_j},
+$$
+
+where the $m_j$ are integers. See [Faà di Bruno's formula](https://en.wikipedia.org/wiki/Fa%C3%A0_di_Bruno%27s_formula).
+
+**What the coefficients count.** Partition the $n$ differentiation steps into blocks. A block of size $j$ contributes $g^{(j)}(x)$; the number of blocks determines the derivative order of $f$. If there are $m_j$ blocks of size $j$, their multiplicity is $n!/\prod_j\bigl(m_j!(j!)^{m_j}\bigr)$. Grouping terms by the total number of blocks gives the **partial exponential Bell polynomials**.
+
+**Third derivative.** The block-size patterns $1+1+1$, $2+1$, and $3$ give
+
+$$
+\begin{aligned}
+(f\circ g)'''(x)
+&=f'''(g(x))(g'(x))^3\\
+&\quad+3f''(g(x))g'(x)g''(x)
++f'(g(x))g'''(x).
+\end{aligned}
+$$
+
+The coefficient $3$ counts the three ways to pair two of three differentiation steps. For example,
+
+$$
+\frac{d^3}{dx^3}e^{x^2}=(8x^3+12x)e^{x^2}.
+$$
+
+The same partition bookkeeping underlies composition of exponential generating functions and relations between moments and cumulants.
+
+## Schröder–Bernstein Property
+
+The principle that **mutual embeddability implies equivalence**:
+
+$$
+X\hookrightarrow Y\quad\text{and}\quad Y\hookrightarrow X
+\quad\Longrightarrow\quad X\cong Y.
+$$
+
+It is a property of a class of objects together with specified meanings of “embedding” and “equivalence,” rather than a theorem valid for every mathematical structure. See [Schröder–Bernstein property](https://en.wikipedia.org/wiki/Schr%C3%B6der%E2%80%93Bernstein_property).
+
+**Sets.** The classical **Cantor–Schröder–Bernstein theorem** says that injections in both directions imply the existence of a bijection. The sets therefore have the same cardinality. The given injections need not be inverses; the theorem asserts that some bijection exists.
+
+**Why the structure matters.** For topological spaces, embeddings in both directions need not imply a homeomorphism. For example, $(0,1)$ embeds into $[0,1]$ by inclusion, while $[0,1]$ embeds into $(0,1)$ by $x\mapsto(x+1)/3$. Yet the spaces are not homeomorphic: $[0,1]$ is compact and $(0,1)$ is not. A bijection of the underlying sets does not resolve this topological difference.
+
+**Order-theoretic viewpoint.** Embeddability usually defines a preorder. The Schröder–Bernstein property says that, after identifying equivalent objects, this becomes a partial order: embeddings in both directions force the two equivalence classes to coincide.
+
+## Birkhoff–von Neumann Theorem
+
+A square matrix is **doubly stochastic** if and only if it is a convex combination of permutation matrices:
+
+$$
+B=\sum_{k=1}^m\alpha_kP_k,
+\qquad \alpha_k\geq0,\qquad \sum_{k=1}^m\alpha_k=1.
+$$
+
+Each $P_k$ has exactly one $1$ in every row and column and zeros elsewhere. Equivalently, the **Birkhoff polytope** of doubly stochastic matrices has precisely the permutation matrices as its vertices. The decomposition need not be unique. See [Vondrák's lecture notes](https://theory.stanford.edu/~jvondrak/MATH233A-2018/Math233-lec15.pdf).
+
+**Example.** The uniform $3\times3$ matrix is an average of three cyclic permutations:
+
+$$
+\frac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}
+=\frac13(I+P+P^2),
+\qquad P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}.
+$$
+
+**Constructive idea.** Connect row $i$ to column $j$ when $B_{ij}>0$. Any set of $s$ rows sends total mass $s$ into columns of capacity one, so it has at least $s$ neighboring columns. Hall's marriage theorem therefore supplies a perfect matching, hence a permutation $P$ supported on positive entries. Subtract the smallest matched entry times $P$. Unless the residual is zero, normalize it to row and column sums one and repeat. Each subtraction removes a positive entry, so this process terminates.
+
+**Interpretation.** Every fractional assignment can be realized as a randomized exact assignment, with $B_{ij}$ as its assignment probabilities. A linear cost over doubly stochastic matrices consequently has an optimum at a permutation matrix, explaining the exact linear-programming relaxation of the assignment problem.
+
+**Connection to orthostochastic matrices.** Permutation matrices are orthostochastic, yet their average above is not, as the next entry shows. Thus orthostochastic matrices are not a convex set in dimension three, although their convex hull is the entire Birkhoff polytope.
+
+## Orthostochastic Matrices
+
+A real $n\times n$ matrix $B$ is **orthostochastic** if its entries are the squares of the entries of an orthogonal matrix:
+
+$$
+B_{ij}=Q_{ij}^2,\qquad Q^\top Q=I.
+$$
+
+Equivalently, $B=Q\odot Q$, where $\odot$ is the entrywise (Hadamard) product, not the matrix product $Q^2$. Every such $B$ is **doubly stochastic**: its entries are nonnegative, and each row and column sums to one because the rows and columns of $Q$ have unit Euclidean norm.
+
+**Example.** For $0\leq p\leq1$,
+
+$$
+Q=\begin{pmatrix}\sqrt p&-\sqrt{1-p}\\\sqrt{1-p}&\sqrt p\end{pmatrix}
+\quad\Longrightarrow\quad
+B=\begin{pmatrix}p&1-p\\1-p&p\end{pmatrix}.
+$$
+
+This accounts for every $2\times2$ doubly stochastic matrix.
+
+**Related classes.** Replacing the real orthogonal $Q$ by a complex unitary $U$ and using $B_{ij}=|U_{ij}|^2$ defines a **unistochastic** matrix. Thus orthostochastic $\subseteq$ unistochastic $\subseteq$ doubly stochastic; both inclusions are strict for $n\geq3$. See [Chterental and Đoković](https://arxiv.org/abs/0708.4051).
+
+**Why the converse fails.** The $3\times3$ matrix with every entry equal to $1/3$ is doubly stochastic but not orthostochastic: every putative $Q_{ij}$ would be $\pm1/\sqrt3$, so the inner product of two rows would be a sum of three terms $\pm1/3$, which cannot vanish. It is unistochastic, obtained from the normalized discrete Fourier matrix.
+
+**Spectral connection.** If a real symmetric matrix has eigendecomposition $A=Q\operatorname{diag}(\lambda)Q^\top$, then
+
+$$
+\operatorname{diag}(A)=(Q\odot Q)\lambda=B\lambda,
+$$
+
+where $\operatorname{diag}(A)$ denotes the vector of diagonal entries. Each diagonal entry is therefore a weighted average of the eigenvalues, with weights supplied by an orthostochastic matrix. This is the link between orthogonal changes of basis, doubly stochastic mixing, and majorization.
+
 ## Loewner Order
 
 A partial ordering on symmetric (or Hermitian) matrices where $A \succeq B$ if and only if $A - B$ is positive semi-definite — essentially a way to say one matrix is "greater than or equal to" another by generalizing the notion of $\geq$ from scalars to matrices.
