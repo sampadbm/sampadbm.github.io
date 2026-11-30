@@ -164,6 +164,106 @@ The "additive" way to combine inner product spaces, as opposed to the multiplica
 $$\langle (v_1, w_1), (v_2, w_2) \rangle = \langle v_1, v_2 \rangle_V + \langle w_1, w_2 \rangle_W.$$
 **Why it is an inner product.** Linearity and (conjugate) symmetry hold in each term, so they hold for the sum. Positive definiteness: $\|(v, w)\|^2 = \|v\|^2 + \|w\|^2$ is a sum of two non-negative numbers, so it vanishes only when $v = 0$ and $w = 0$. The result is written $V \oplus W$. **Properties.** The copies $V \oplus 0$ and $0 \oplus W$ are orthogonal complements of each other, and the norm is Pythagorean: $\|(v, w)\|^2 = \|v\|^2 + \|w\|^2$. Dimensions add, $\dim(V \oplus W) = \dim V + \dim W$, while for the tensor product they multiply. If $V$ and $W$ are complete, so is $V \oplus W$, because a sequence is Cauchy iff both components are. Concretely, $\mathbb{R}^m \oplus \mathbb{R}^n = \mathbb{R}^{m+n}$ with the standard dot product. **External vs. internal.** Conversely, if a Hilbert space has a closed subspace $M$, then $H \cong M \oplus M^\perp$ via $x \mapsto (Px, x - Px)$, with $P$ the orthogonal projection onto $M$. So the external construction and the internal orthogonal decomposition are the same thing. **Variants.** (i) *Weighted sums*, $\alpha\langle v_1, v_2\rangle + \beta\langle w_1, w_2\rangle$ with $\alpha, \beta > 0$. Any positive weights work, and zero or negative weights break definiteness. (ii) *Infinitely many factors*, the **Hilbert direct sum** $\bigoplus_i H_i$. One must restrict to square-summable families, $\sum_i \|x_i\|^2 < \infty$, so that $\sum_i \langle x_i, y_i \rangle$ converges. The full Cartesian product of infinitely many spaces has no such inner product. $\ell^2 = \bigoplus_{n} \mathbb{C}$ is the basic example. (iii) *Direct integrals* $\int^\oplus H_x \, d\mu(x)$, the continuous version, where the sum becomes $\int \langle f(x), g(x) \rangle\, d\mu(x)$. Examples include $L^2(X; H)$ and the spectral theorem for self-adjoint operators with continuous spectrum. (iv) *Graph inner products*, such as the Sobolev inner product $\langle f, g \rangle_{H^1} = \langle f, g \rangle_{L^2} + \langle f', g' \rangle_{L^2}$. This is the direct-sum inner product pulled back along $f \mapsto (f, f')$. In general, for an operator $T$ it is $\langle x, y\rangle + \langle Tx, Ty\rangle$, and $T$ is closed iff its domain is complete in this norm. **Other norms on $V \times W$.** Choices like $\|v\| + \|w\|$ or $\max(\|v\|, \|w\|)$ give equivalent norms with the same topology. They do not satisfy the parallelogram law, so no inner product produces them. Of the $\ell^p$-combinations $(\|v\|^p + \|w\|^p)^{1/p}$, only $p = 2$ comes from an inner product. **Category theory.** With bounded linear maps, $V \oplus W$ is both the product and the coproduct (a *biproduct*), the same as for plain vector spaces. See [Wikipedia: Direct sum of Hilbert spaces](https://en.wikipedia.org/wiki/Hilbert_space#Direct_sums).
 
+## Orthogonal Decomposition into Symmetric and Skew-Symmetric Matrices
+
+The space of **real square matrices** is the orthogonal direct sum of its symmetric and skew-symmetric subspaces. With the Frobenius inner product $\langle A,B\rangle_F=\operatorname{tr}(A^\top B)$, define
+
+$$
+\operatorname{Sym}_n=\{S:S^\top=S\},\qquad
+\operatorname{Skew}_n=\{K:K^\top=-K\}.
+$$
+
+Then
+
+$$
+\boxed{\mathbb R^{n\times n}=\operatorname{Sym}_n\oplus\operatorname{Skew}_n,
+\qquad \operatorname{Sym}_n^\perp=\operatorname{Skew}_n.}
+$$
+
+Every matrix has the unique decomposition
+
+$$
+\boxed{A=\underbrace{\frac{A+A^\top}{2}}_{S\text{ symmetric}}
++\underbrace{\frac{A-A^\top}{2}}_{K\text{ skew-symmetric}}.}
+$$
+
+**Why orthogonal?** For symmetric $S$ and skew-symmetric $K$,
+
+$$
+\operatorname{tr}(SK)=\operatorname{tr}((SK)^\top)
+=-\operatorname{tr}(KS)=-\operatorname{tr}(SK)=0.
+$$
+
+Here the last equality follows because a real number equal to its negative must vanish. The displayed decomposition spans the whole space, and the intersection is $\{0\}$: a matrix equal to both its transpose and its negative transpose must be zero. The dimensions are $n(n+1)/2$ and $n(n-1)/2$, summing to $n^2$.
+
+**Complex analogue: Hermitian and skew-Hermitian.** Write $A^*=\overline A^\top$. The corresponding parts are
+
+$$
+\boxed{A=\underbrace{\frac{A+A^*}{2}}_{H^*=H}
++\underbrace{\frac{A-A^*}{2}}_{K^*=-K}.}
+$$
+
+These are the standard [Hermitian and skew-Hermitian parts](https://epubs.siam.org/doi/10.1137/0613038). The scalar field matters: the spaces $\mathcal H_n=\{H:H^*=H\}$ and $\mathcal K_n=\{K:K^*=-K\}$ are **real vector subspaces**, not complex vector subspaces. Multiplication by $i$ takes a Hermitian matrix into a skew-Hermitian one, so $\mathcal K_n=i\mathcal H_n$.
+
+Regard $\mathbb C^{n\times n}$ as a real inner product space with
+
+$$
+\langle A,B\rangle_{F,\mathbb R}=\operatorname{Re}\operatorname{tr}(A^*B).
+$$
+
+Then
+
+$$
+\boxed{\mathbb C^{n\times n}=\mathcal H_n\oplus_{\mathbb R}\mathcal K_n,
+\qquad \mathcal H_n^\perp=\mathcal K_n.}
+$$
+
+Indeed, $\overline{\operatorname{tr}(HK)}=\operatorname{tr}((HK)^*)=-\operatorname{tr}(KH)=-\operatorname{tr}(HK)$, so the trace is purely imaginary and its real part vanishes. Both summands have real dimension $n^2$, totaling $2n^2$.
+
+They are **not** orthogonal under the complex-valued Frobenius inner product $\operatorname{tr}(A^*B)$: even the $1\times1$ matrices $H=[1]$ and $K=[i]$ have inner product $i\ne0$. Thus the correct Hermitian statement is an orthogonal direct sum **over $\mathbb R$**.
+
+**Projection interpretation.** The half-sum and half-difference formulas are orthogonal projections onto the respective subspaces. They give the nearest symmetric or skew-symmetric matrix (and, in the complex case, the nearest Hermitian or skew-Hermitian matrix) in Frobenius norm. In particular, $\|A\|_F^2=\|S\|_F^2+\|K\|_F^2$ in the real case and $\|A\|_F^2=\|H\|_F^2+\|K\|_F^2$ in the complex case. This is a concrete instance of **Direct Sum of Inner Product Spaces** above.
+
+## Higher-Order Hilbert Spaces
+
+The phrase has two unrelated meanings. One raises the *arity* of the inner product: $2^d$ inputs instead of 2. The other raises the *categorical level*: an inner product whose values are Hilbert spaces instead of numbers.
+
+**Gowers inner products (analytic).** On a finite abelian group $G$ such as $\mathbb{Z}_N$, the order-$d$ Gowers inner product takes $2^d$ functions $f_\omega : G \to \mathbb{C}$, one for each corner $\omega \in \{0,1\}^d$ of a cube:
+
+$$
+	\langle (f_\omega)_{\omega} \rangle_{U^d} = \mathbb{E}_{x, h_1, \ldots, h_d \in G} \prod_{\omega \in \{0,1\}^d} \mathcal{C}^{|\omega|} f_\omega\big(x + \omega_1 h_1 + \cdots + \omega_d h_d\big)
+$$
+
+Here $\mathcal{C}$ is complex conjugation and $|\omega| = \sum_i \omega_i$, so the slots with odd $|\omega|$ are conjugated. For $d = 1$ this is $\mathbb{E}_x f_0(x)\, \mathbb{E}_y \overline{f_1(y)}$. Putting the same $f$ in every slot gives a nonnegative number, and $\|f\|_{U^d} = \langle (f)_\omega \rangle_{U^d}^{1/2^d}$ is the **Gowers uniformity norm**.
+
+- *Norm or seminorm:* $U^d$ is a norm for $d \ge 2$. $\|f\|_{U^1} = |\mathbb{E} f|$ is only a seminorm.
+- *$d = 2$:* $\|f\|_{U^2}^4 = \sum_\xi |\hat f(\xi)|^4$, so $U^2$ measures correlation with linear phases.
+- *Cauchy–Schwarz analogue:* the **Gowers–Cauchy–Schwarz inequality** $|\langle (f_\omega) \rangle_{U^d}| \le \prod_\omega \|f_\omega\|_{U^d}$ plays the role of $|\langle f, g \rangle| \le \|f\| \|g\|$. It is proved by applying ordinary Cauchy–Schwarz once per cube direction.
+- *Inverse theorem:* large $\|f\|_{U^d}$ forces correlation with a polynomial phase of degree $d-1$, or more generally a $(d-1)$-step nilsequence (Green, Tao, and Ziegler, 2012).
+
+Gowers introduced these norms for a quantitative proof of Szemerédi's theorem (2001). The ergodic analogue is the **Host–Kra seminorms** on $L^\infty(\mu)$ of a measure-preserving system. They come with a tower of factors $Z_0 \subseteq Z_1 \subseteq \cdots$, each a compact abelian group extension of the previous one. $Z_1$ is the Kronecker factor, and each $Z_k$ is an inverse limit of $k$-step nilsystems. These factors are *characteristic* for the multiple ergodic averages $\frac{1}{N} \sum_{n=1}^N T^n f_1 \cdots T^{kn} f_k$: the averages are unchanged in $L^2$ if each $f_i$ is replaced by its conditional expectation on the right factor (Host and Kra, 2005).
+
+**2-Hilbert spaces (categorified).** Baez (1997) defines an **H\*-category** as a $\mathbb{C}$-linear category in which each $\mathrm{Hom}(X, Y)$ is a Hilbert space and there is an antilinear map $* : \mathrm{Hom}(X, Y) \to \mathrm{Hom}(Y, X)$ with $f^{**} = f$, $(fg)^* = g^* f^*$, and
+
+$$
+	\langle fg, h \rangle = \langle g, f^* h \rangle = \langle f, h g^* \rangle
+$$
+
+A **2-Hilbert space** is an abelian H\*-category. The dictionary with ordinary Hilbert spaces:
+
+| Hilbert space | 2-Hilbert space |
+| :--- | :--- |
+| vectors $x$ | objects $X$ |
+| $\langle x, y \rangle \in \mathbb{C}$ | $\mathrm{Hom}(X, Y) \in \mathbf{Hilb}$ |
+| $x + y$ | $X \oplus Y$ |
+| orthonormal basis $e_i$ | simple objects $E_i$, with $\mathrm{Hom}(E_i, E_j) \cong \delta_{ij}\, \mathbb{C}$ |
+| $x = \sum_i c_i e_i$ | $X \cong \bigoplus_i V_i \otimes E_i$ with multiplicity spaces $V_i \in \mathbf{Hilb}$ |
+| $\mathbb{C}^n$ | $\mathbf{Hilb}^n$ |
+
+The basic example is $\mathbf{Hilb}$ itself (finite-dimensional Hilbert spaces), which plays the role of $\mathbb{C}$. Another is the category of finite-dimensional unitary representations of a compact group $G$. Its morphisms are the intertwiners, with the trace inner product $\langle \phi, \psi \rangle = \mathrm{Tr}(\phi^* \psi)$ up to normalization. Its simple objects are the irreducible representations, and Schur's lemma gives $\mathrm{Hom}(E_i, E_j) \cong \delta_{ij}\, \mathbb{C}$. A 2-Hilbert space has no tensor product of objects. Adding one gives a *2-H\*-algebra* or a *symmetric 2-Hilbert space*, which Baez uses to recover the representation category of a compact group, a categorified Doplicher–Roberts theorem. These structures appear in topological quantum field theory and higher gauge theory.
+
+**Sources.** W. T. Gowers (2001), [A new proof of Szemerédi's theorem](https://doi.org/10.1007/s00039-001-0332-9), *GAFA* **11**, 465–588. Bernard Host and Bryna Kra (2005), [Nonconventional ergodic averages and nilmanifolds](https://doi.org/10.4007/annals.2005.161.397), *Annals of Mathematics* **161**, 397–488. Ben Green, Terence Tao, and Tamar Ziegler (2012), [An inverse theorem for the Gowers $U^{s+1}[N]$-norm](https://doi.org/10.4007/annals.2012.176.2.11), *Annals of Mathematics* **176**, 1231–1372. John C. Baez (1997), [Higher-Dimensional Algebra II: 2-Hilbert Spaces](https://arxiv.org/abs/q-alg/9609018), *Advances in Mathematics* **127**, 125–189.
+
 ## Universal Property
 
 A way of defining a mathematical object by specifying how it relates to all other objects of a given kind — if an object $X$ satisfies a universal property, then any other object doing the same thing must factor through $X$ uniquely, characterizing $X$ up to unique isomorphism. This is the core idea behind constructions like products, coproducts, tensor products, and free objects in category theory.
@@ -564,6 +664,44 @@ and by uniqueness of the decomposition this *is* the spectral decomposition of $
 
 A scale-sensitive complexity measure for classes of real-valued functions, generalizing VC dimension. A set $S = \{x_1, \dots, x_n\}$ is $\gamma$-shattered by a function class $\mathcal{G}$ if there exists a witness vector $r \in \mathbb{R}^n$ such that for every labeling $y \in \{-1, +1\}^n$, some $g \in \mathcal{G}$ satisfies $y_i(g(x_i) - r_i) \geq \gamma$ — meaning $g$ can be pushed at least $\gamma$ above or below each threshold $r_i$ in whichever direction the labeling demands. The fat shattering dimension $\text{fat}_\gamma(\mathcal{G})$ is the size of the largest set that can be $\gamma$-shattered. Unlike VC dimension (which is the $\gamma = 0$ binary case), it captures the margin structure of real-valued function classes and is central to generalization bounds for regression and margin-based classification.
 
+## Ledoux–Talagrand Contraction Lemma
+
+**Tags:** learning-theory, probability, empirical-processes
+
+Composing with a Lipschitz function cannot increase Rademacher complexity by more than the Lipschitz constant. Let $\varepsilon_1, \ldots, \varepsilon_n$ be independent Rademacher signs ($\pm 1$ with probability $\tfrac12$ each), $T \subseteq \mathbb{R}^n$ a bounded set, and $\varphi_1, \ldots, \varphi_n : \mathbb{R} \to \mathbb{R}$ each $L$-Lipschitz. Then
+
+$$
+	\mathbb{E}_\varepsilon \sup_{t \in T} \sum_{i=1}^n \varepsilon_i\, \varphi_i(t_i) \;\le\; L\; \mathbb{E}_\varepsilon \sup_{t \in T} \sum_{i=1}^n \varepsilon_i\, t_i
+$$
+
+For a function class $\mathcal{F}$ and a sample $x_1, \ldots, x_n$, take $T = \{(f(x_1), \ldots, f(x_n)) : f \in \mathcal{F}\}$. This gives the form used in learning theory:
+
+$$
+	\hat{\mathfrak{R}}_n(\varphi \circ \mathcal{F}) \le L\, \hat{\mathfrak{R}}_n(\mathcal{F})
+$$
+
+**Proof idea.** Condition on $\varepsilon_2, \ldots, \varepsilon_n$ and write $A(t) = \sum_{i \ge 2} \varepsilon_i \varphi_i(t_i)$. Averaging over $\varepsilon_1$ gives
+
+$$
+	\tfrac12 \sup_{t, s \in T} \big[\varphi_1(t_1) - \varphi_1(s_1) + A(t) + A(s)\big]
+$$
+
+Since $\varphi_1(t_1) - \varphi_1(s_1) \le L|t_1 - s_1|$, and swapping $t$ and $s$ shows the absolute value can be dropped, this is at most the same expression with $\varphi_1(u)$ replaced by $Lu$. Repeat for each coordinate.
+
+**Absolute-value version.** The original statement (Ledoux and Talagrand, 1991, Theorem 4.12) is for $\sup_t \big|\sum_i \varepsilon_i \varphi_i(t_i)\big|$. It needs $\varphi_i(0) = 0$ and costs a factor of 2. It also holds with $\mathbb{E}\, G(\cdot)$ in place of $\mathbb{E}$, for any convex increasing $G$.
+
+**Uses.** Generalization bounds for Lipschitz losses: bound the complexity of the class, then contract through the loss. Margin bounds: the ramp loss is $1/\gamma$-Lipschitz, which gives the $1/\gamma$ factor. Layer-by-layer ("peeling") bounds for neural networks with Lipschitz activations.
+
+**Vector-valued extension.** For $\varphi_i : \mathbb{R}^K \to \mathbb{R}$ that are $L$-Lipschitz in $\ell_2$, Maurer (2016) shows
+
+$$
+	\mathbb{E} \sup_{f} \sum_i \varepsilon_i\, \varphi_i(f(x_i)) \le \sqrt{2}\, L\; \mathbb{E} \sup_{f} \sum_{i, k} \varepsilon_{ik}\, f_k(x_i)
+$$
+
+with independent signs $\varepsilon_{ik}$. This handles multiclass losses and vector-valued layers.
+
+**Sources.** Michel Ledoux and Michel Talagrand (1991), *Probability in Banach Spaces: Isoperimetry and Processes*, Springer, Theorem 4.12. Andreas Maurer (2016), [A vector-contraction inequality for Rademacher complexities](https://arxiv.org/abs/1605.00251), *ALT 2016*.
+
 ## Resolution of the Identity
 
 The statement that the identity operator on a Hilbert space can be decomposed as a sum (or integral) over a complete set of projectors. In the discrete case, given an orthonormal basis $\{|e_i\rangle\}$, this is $I = \sum_i |e_i\rangle\langle e_i|$ — any vector $|v\rangle = \sum_i \langle e_i | v \rangle |e_i\rangle$ is recovered by "inserting the identity." For a self-adjoint operator $T$ with continuous spectrum, the sum generalizes to a projection-valued measure $\Omega_T$: $I = \int_{-\infty}^{\infty} d\Omega_T(\lambda)$, and the spectral theorem gives $T = \int \lambda\, d\Omega_T(\lambda)$. In physics (Dirac notation) the continuous case is written formally as $I = \int |x\rangle\langle x|\,dx$, which is how one inserts a completeness relation to move between position, momentum, or energy representations. The Borel functional calculus extends this further: given the spectral decomposition, any Borel function $h$ can be applied to $T$ via $h(T) = \int h(\lambda)\,d\Omega_T(\lambda)$.
@@ -755,3 +893,87 @@ So raising the price raises revenue when demand is inelastic ($-1 < \varepsilon 
 **Related.** *Income elasticity* ($d\ln Q/d\ln I$) separates normal from inferior goods, and *cross-price elasticity* ($d\ln Q_i/d\ln P_j$) separates substitutes (positive) from complements (negative). Elasticity of demand for an energy service is what decides whether efficiency gains backfire; see the **Jevons Paradox** entry in Phenomena.
 
 *Source: [Wikipedia: Price elasticity of demand](https://en.wikipedia.org/wiki/Price_elasticity_of_demand)*
+
+## Imaginary Time
+
+**Tags:** physics, quantum-mechanics, statistical-mechanics, quantum-field-theory
+
+Replace real time $t$ with $t = -i\tau$ for a real $\tau$. This is the **Wick rotation**. It is a formal change of variables, not a claim that time is imaginary, and it turns several hard oscillatory problems into easier decaying ones.
+
+- *Geometry:* the Minkowski interval $-c^2 dt^2 + d\mathbf{x}^2$ becomes the Euclidean $c^2 d\tau^2 + d\mathbf{x}^2$, so spacetime of signature $(3,1)$ becomes Euclidean $\mathbb{R}^4$.
+- *Dynamics:* Schrödinger evolution $e^{-iHt/\hbar}$ becomes $e^{-H\tau/\hbar}$, a diffusion-like semigroup. In a path integral, the oscillating weight $e^{iS/\hbar}$ becomes the damped weight $e^{-S_E/\hbar}$, with $S_E$ the Euclidean action. Quantum field theory then looks like statistical mechanics, and Monte Carlo sampling becomes possible.
+- *Temperature:* the partition function $Z = \mathrm{Tr}\, e^{-\beta H}$ is imaginary-time evolution over $\tau = \beta\hbar$ with the trace closing the path into a loop. So thermal equilibrium at temperature $T$ is a theory on a circle of circumference $\hbar/(k_B T)$, periodic for bosons and antiperiodic for fermions. The allowed frequencies are the **Matsubara frequencies**.
+- *Ground states:* for large $\tau$, $e^{-H\tau}|\psi\rangle$ is dominated by the lowest-energy eigenstate that overlaps $|\psi\rangle$. This is how imaginary-time evolution finds ground states in quantum Monte Carlo and in tensor network methods (see **Matrix Product State (MPS)**).
+- *Gravity:* requiring the Wick-rotated Schwarzschild metric to be smooth at the horizon forces imaginary time to be periodic, and the period gives the Hawking temperature (Gibbons and Hawking, 1977). The Hartle–Hawking no-boundary proposal uses the same Euclidean continuation for the early universe.
+
+When the rotation can be undone is a theorem, not an assumption: the Osterwalder–Schrader axioms give conditions (notably reflection positivity) under which a Euclidean field theory corresponds to a genuine relativistic quantum theory.
+
+*Source: [Wikipedia: Imaginary time](https://en.wikipedia.org/wiki/Imaginary_time)*
+
+## Multiple Time Dimensions
+
+**Tags:** physics, relativity, spacetime, speculative-physics
+
+Spacetimes with more than one timelike direction, that is, metrics of signature $(p, q)$ with $q \ge 2$ minus signs. Ordinary spacetime is $(3,1)$. These are speculative as descriptions of the physical world, but they are well-defined mathematical objects, and some appear as tools.
+
+**Why one time seems special.** With two or more times, the field equations become *ultrahyperbolic* rather than hyperbolic. For a hyperbolic equation such as the wave equation, data on a spacelike slice determines the future stably. For ultrahyperbolic equations the initial value problem is generally ill-posed: solutions need not exist or depend continuously on the data, unless the data satisfy extra nonlocal constraints. Tegmark (1997) used this to argue that observers able to predict anything need exactly one time dimension. Other problems include closed timelike curves arising easily, and particles that could decay into states that are stable with one time.
+
+**Where extra times appear.**
+
+- *Embedding space for conformal symmetry:* the conformal group of 4D Minkowski space is $SO(4,2)$, which acts linearly on $\mathbb{R}^{4,2}$, a space with two times. Physical spacetime is recovered as a projective null cone inside it (Dirac, 1936). This is now a standard calculational tool in conformal field theory.
+- *Two-time physics (Bars):* a $(d,2)$ formulation with an extra gauge symmetry that removes the second time, so that different gauge choices give different familiar $(d-1,1)$ systems.
+- *F-theory (Vafa, 1996):* a 12-dimensional description of type IIB string theory, often written with signature $(10, 2)$, where the extra two dimensions are mostly bookkeeping for the string coupling.
+
+The **Wick rotation** of **Imaginary Time** goes the other way, changing $(3,1)$ to $(4,0)$ with no time at all. Both show that the number of time directions is a choice of signature, and that the physics depends heavily on it.
+
+*Source: [Wikipedia: Multiple time dimensions](https://en.wikipedia.org/wiki/Multiple_time_dimensions)*
+
+## Nash Embedding Theorems
+
+**Tags:** differential-geometry, riemannian-geometry, isometric-embeddings, nonlinear-pdes
+
+Every smooth Riemannian manifold $(M,g)$ admits a smooth **isometric embedding** into some finite-dimensional Euclidean space. Intrinsic geometry can therefore be realized as the geometry induced on a submanifold of $\mathbb{R}^N$. An embedding $f$ is isometric when
+
+$$
+g_p(u,v) = \langle df_p(u),df_p(v)\rangle_{\mathbb{R}^N},
+\qquad\text{equivalently}\qquad
+g_{ij} = \sum_{\alpha=1}^{N}\partial_i f^\alpha\,\partial_j f^\alpha.
+$$
+
+This preserves lengths of curves and hence intrinsic distances measured along the embedded manifold; ambient straight-line distances can be shorter.
+
+**Two different regularity regimes.** The **Nash–Kuiper theorem** ($C^1$, Nash 1954; Kuiper 1955) says a smooth strictly short embedding into $\mathbb{R}^N$, with $N\geq\dim M+1$, can be approximated uniformly by $C^1$ isometric embeddings. “Short” means it contracts every nonzero tangent vector. Fine corrugations supply the missing metric: even a round sphere admits a $C^1$ isometric embedding inside an arbitrarily small ball. Such flexibility need not survive higher regularity.
+
+**Nash's smooth theorem** (1956) allows sufficiently many ambient dimensions to obtain smooth embeddings. Its proof introduced smoothing into Newton iteration to overcome loss of derivatives, motivating the later **Nash–Moser theorem**. The embedding theorem realizes a metric geometrically; Nash–Moser supplies a broader analytic method for solving nonlinear equations.
+
+*Source: [Wikipedia: Nash embedding theorems](https://en.wikipedia.org/wiki/Nash_embedding_theorems)*
+
+## Convolution of Set Functions (Subset, OR, XOR)
+
+**Subset convolution** generalizes discrete convolution by replacing integer addition with disjoint union of sets. For set functions $f,g:2^N\to\mathbb R$,
+
+$$
+(f*g)(S)=\sum_{A\sqcup B=S}f(A)g(B)
+=\sum_{A\subseteq S}f(A)g(S\setminus A).
+$$
+
+More generally, set operations induce different convolutions: disjoint union (subset convolution), union (OR convolution), and symmetric difference (XOR convolution). These connect naturally to **incidence algebras, Möbius inversion, zeta transforms, and Fourier analysis on the Boolean cube**. In particular, the zeta transform converts union convolution into pointwise multiplication, while ranked Möbius transforms enable fast subset convolution.
+
+**References**
+
+- [Lurie — Math 155, Lecture 6](https://people.math.harvard.edu/~lurie/155notes/lecture6.pdf): Combinatorial species and disjoint-set decompositions.
+- [Stanley — *Enumerative Combinatorics*, Vol. 1, §§3.6–3.7](https://math.mit.edu/~rstan/ec/ec1toc.html): Incidence algebras and Möbius inversion.
+- [Tutorial — Zeta Transform, Möbius Transform, and Subset Convolution](https://codeforces.com/blog/entry/72488): Algorithmic exposition.
+- [Björklund et al. — *Fourier Meets Möbius: Fast Subset Convolution*](https://arxiv.org/abs/cs/0611101): $O(n^2 2^n)$ algorithm.
+
+**Keywords:** Set functions, subset convolution, Boolean lattice, incidence algebra, Möbius inversion, zeta transform, combinatorial species, Walsh–Hadamard transform.
+
+## Cooperative Coevolution
+
+An **evolutionary computation** method that decomposes a solution into components and evolves a separate subpopulation for each component. Each individual represents a partial solution; its fitness is evaluated by combining it with representatives from the other subpopulations and scoring the resulting complete solution. Selection and variation occur within each subpopulation, while evaluation couples their progress.
+
+**Example.** To optimize $f(x_1,x_2,x_3)$, maintain one population of candidate values for each coordinate. A candidate $u$ in the first population can be scored as $f(u,r_2,r_3)$, where $r_2,r_3$ are representatives of the other populations. A common choice is their current best individuals. As those collaborators change, so can the fitness of $u$; the components must adapt together.
+
+Introduced by **Potter and De Jong (1994)**, the approach has been used for large-scale function optimization and neural-network training. The central design choices are how to decompose the solution and which collaborators to use during evaluation.
+
+*Source: [Wikipedia: Cooperative coevolution](https://en.wikipedia.org/wiki/Cooperative_coevolution)*

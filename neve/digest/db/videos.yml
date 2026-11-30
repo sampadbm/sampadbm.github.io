@@ -1,4 +1,11 @@
 readings:
+  - date: 2026-11-19
+    category: [Biology, Evolution]
+    author: Akarsh Kumar
+    title: "What Most People Get Wrong About Evolution | Akarsh Kumar"
+    url: https://youtu.be/615B5nyMFPk
+    tags: [evolution]
+
   - date: 2026-04-15
     category: [Mathematics, Linear Algebra, Lie Theory]
     author: Mathemaniac

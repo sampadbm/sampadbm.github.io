@@ -8,6 +8,8 @@ authors: [sampad]
 
 For a polynomial $p$, the expression $p(M)$ is defined by matrix addition and multiplication. Extending this notation to a scalar function $f$ requires a definition that agrees with polynomial substitution. When $M$ is diagonalizable, interpolation gives such a definition using only the values of $f$ at the eigenvalues.
 
+For matrices whose entries depend on a scalar parameter, see [Matrices of Functions and Their Taylor Expansions](post.html?file=posts/math/linear-algebra/matrices-of-functions.md). That companion post develops coefficient-matrix expansions and explains how families such as $e^{xB}$ connect the two settings.
+
 ### Recap
 
 #### Conventions

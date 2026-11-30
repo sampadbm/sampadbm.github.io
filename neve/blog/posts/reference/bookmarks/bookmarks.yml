@@ -1,4 +1,16 @@
 bookmarks:
+  - title: Yi Ma — Homepage
+    url: https://people.eecs.berkeley.edu/~yima/
+    category: Reference
+    description: Academic homepage linking research, publications, courses, talks, and open textbooks on high-dimensional data analysis, low-dimensional models, and deep representation learning.
+    tags: [machine-learning, representation-learning, high-dimensional-data, low-dimensional-models, research, courses, books]
+
+  - title: Yi Ma — Generalized Principal Component Analysis Publications
+    url: https://people.eecs.berkeley.edu/~yima/gpca/publications.htm
+    category: Reference
+    description: Bibliography of GPCA theory, algorithms, and applications, including subspace arrangements, image and motion segmentation, and identification of hybrid linear systems.
+    tags: [gpca, subspace-clustering, algebraic-geometry, computer-vision, hybrid-systems, bibliography]
+
   - title: Jason Rennie — Writings
     url: http://qwone.com/~jason/writing/
     category: Blog

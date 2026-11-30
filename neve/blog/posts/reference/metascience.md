@@ -35,6 +35,8 @@ Chapman uses Bongard problems — visual puzzles where you must *discover* the r
 
 ## Cargo Cult Science
 
+See also the **Superstitious Behavior (Skinner, 1948)** entry in Phenomena, an animal-learning analogue: pigeons repeating rituals that only coincided with reward.
+
 ### Cargo Cult Science — Richard Feynman (1974)
 
 *Article* — [calteches.library.caltech.edu](https://calteches.library.caltech.edu/51/2/CargoCult.htm)

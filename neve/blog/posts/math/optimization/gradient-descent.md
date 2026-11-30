@@ -2,11 +2,82 @@
 date: 2026-07-29
 title: Gradient Descent
 tags: [math, linear-algebra, tutorial]
-summary: Proof of convergence for quadratic objective
+summary: Convergence for quadratic objectives and the distinction between gradient descent and general fixed-point iteration.
 authors: [sampad]
 ---
 
 For the connection between projections, fixed-point iteration, and gradient methods, see [Alternating Projections: Combining Simple Constraints](post.html?file=posts/math/optimization/alternating-projections.md).
+
+## Fixed-Point Iteration vs. Gradient Descent: A Difference in Expressivity
+
+**Key insight:** Gradient descent is a special case of fixed-point iteration, but the converse is generally false in dimensions $n\geq 2$.
+
+A fixed-point iteration has the form
+
+$$
+x_{k+1}=T(x_k),
+$$
+
+whereas gradient descent takes the form
+
+$$
+x_{k+1}=x_k-\eta\nabla f(x_k).
+$$
+
+Thus, gradient descent corresponds to the particular fixed-point map $T=I-\eta\nabla f$.
+
+### When is a fixed-point iteration gradient descent?
+
+For a continuously differentiable map $T:\mathbb R^n\to\mathbb R^n$ and a fixed $\eta>0$, there exists a scalar potential $f$ such that $T=I-\eta\nabla f$ **if and only if**
+
+$$
+\boxed{J_T(x)=J_T(x)^\top\quad\forall x.}
+$$
+
+Necessity follows from $J_T=I-\eta\nabla^2 f$ and symmetry of the Hessian. Conversely, if $J_T$ is symmetric, the vector field $V(x)=(x-T(x))/\eta$ has a symmetric Jacobian. On the simply connected domain $\mathbb R^n$, it is therefore conservative and has a potential $f$ with $\nabla f=V$. This criterion concerns ordinary Euclidean gradient descent with a fixed scalar step size; it does not assert convexity of $f$ or convergence of the iteration.
+
+For example, a rotation $T(x)=Rx$ by $90^\circ$ in $\mathbb R^2$ has
+
+$$
+J_T=R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+$$
+
+which is nonsymmetric and therefore cannot be ordinary gradient descent. In one dimension, every continuously differentiable $T:\mathbb R\to\mathbb R$ does admit such a potential, obtained by integrating $(x-T(x))/\eta$.
+
+### A subtle distinction: dynamics vs. solutions
+
+Every fixed-point equation $T(x)=x$ can be studied through the residual objective
+
+$$
+\min_x h(x),\qquad h(x)=\frac12\|T(x)-x\|^2.
+$$
+
+Its zero set is exactly the set of fixed points. If fixed points exist, they are precisely its global minimizers, with minimum value zero. Without a fixed point, minimizing the residual need not solve the equation.
+
+Gradient descent on this objective generally produces **different dynamics** from the original iteration, since
+
+$$
+\nabla h(x)=(J_T(x)-I)^\top(T(x)-x).
+$$
+
+Furthermore, stationary points of $h$ need not be fixed points. For example, $T(x)=x+x^2-1$ gives $h(x)=\tfrac12(x^2-1)^2$: $h'(0)=0$, but $T(0)=-1\ne 0$. The fixed points are $x=\pm1$.
+
+### Broader connections
+
+- **Root finding:** A fixed-point equation can be written as $F(x)=x-T(x)=0$.
+- **Gradient flows:** GD is an explicit Euler discretization of $\dot x=-\nabla f(x)$; general fixed-point maps need not have a potential.
+- **Operator splitting:** Proximal-point and forward-backward methods are fixed-point iterations, but their updates are not generally ordinary gradient descent on the original objective.
+- **Acceleration:** Momentum and Anderson acceleration can be described using an enlarged state that includes their stored history. Their dynamics can then be studied through fixed-point maps, beyond objective minimization alone.
+
+For continuously differentiable maps on $\mathbb R^n$ with $n\geq2$,
+
+$$
+\boxed{\text{Gradient descent}\subsetneq\text{Fixed-point iteration}.}
+$$
+
+Reformulating an equation as optimization does not ensure that its original iteration dynamics arise from a scalar potential.
+
+## Convergence for a Quadratic Objective
 
 ### Warmup
 

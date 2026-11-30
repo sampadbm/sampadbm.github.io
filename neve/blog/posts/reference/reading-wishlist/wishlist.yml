@@ -8,6 +8,14 @@ readings:
     year: 2008
     tags: [wishlist, paper, evolvability, computational-learning-theory, pac-learning, evolution]
 
+  - date: 2026-11-17
+    category: [Mathematics, Optimization]
+    author: Stephen J. Wright
+    title: Optimization in Theory and Practice
+    url: https://epubs.siam.org/doi/epdf/10.1137/25M1806831
+    year: 2026
+    tags: [wishlist, paper, optimization, linear-programming, smooth-optimization, convergence, complexity]
+
   - date: 2026-03-29
     category: [Machine Learning, Mathematics]
     author: Atilim Gunes Baydin, Barak A. Pearlmutter, Alexey Andreyevich Radul, Jeffrey Mark Siskind

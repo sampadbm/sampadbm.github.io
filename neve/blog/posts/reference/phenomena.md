@@ -111,3 +111,15 @@ So efficiency gains **reduce** resource use when demand for the service is inela
 **Implication.** Efficiency alone is not a reliable way to reduce total resource use. If the goal is lower consumption, efficiency improvements generally need to be paired with measures that keep the effective price from falling (taxes, caps, or quotas).
 
 *Source: [Wikipedia: Jevons paradox](https://en.wikipedia.org/wiki/Jevons_paradox)*
+
+## Superstitious Behavior (Skinner, 1948)
+
+An animal rewarded at random can come to act as if its behavior causes the reward. B. F. Skinner kept hungry pigeons in a cage and delivered food every 15 seconds, regardless of what they did. Six of the eight birds developed distinctive rituals between feedings: one turned counter-clockwise around the cage, another kept thrusting its head into an upper corner, and two swayed their heads and bodies like a pendulum.
+
+**Mechanism.** Whatever a bird happened to be doing when food arrived was reinforced by chance, so it became more likely to be repeated, and so more likely to be under way at the next feeding. No real dependence between action and reward is needed for this loop to lock in a behavior. Skinner called this *adventitious reinforcement* and drew the human analogy of a bowler who keeps twisting their arm and shoulder after the ball has left their hand.
+
+**Why it matters for learning.** Shalev-Shwartz and Ben-David use this experiment in Chapter 1 of *Understanding Machine Learning* (Section 1.1) as the cautionary contrast to **bait shyness**, where rats that fall ill after eating a new food learn to avoid it. Both are generalization from a few experiences, but the rats learn something real and the pigeons learn nothing real. Part of the difference is built-in **prior knowledge**: Garcia and Koelling found that rats readily link a taste to later nausea, but do not link a sound or a light to nausea. A learner that will accept any pattern can fit coincidences, and an inductive bias is what rules them out.
+
+**Caveat.** Skinner's explanation was later challenged. Staddon and Simmelhag (1971) repeated the experiment with closer observation and argued that much of the behavior was not chance-reinforced ritual, but activity that naturally fills the waiting time and pecking that is triggered as food becomes due.
+
+*Source: B. F. Skinner, ['Superstition' in the Pigeon](https://psych.hanover.edu/classes/learning/papers/Skinner%20Superstion%20%281948%20orig%29.pdf), Journal of Experimental Psychology 38(2):168–172, 1948.*

@@ -24,6 +24,7 @@ tree:
           - posts/math/linear-algebra/spectral-mapping-theorem.md
           - posts/math/linear-algebra/some-notes-on-tensors.md
           - posts/math/linear-algebra/matrix-multiplications.md
+          - posts/math/linear-algebra/matrices-of-functions.md
           - posts/math/linear-algebra/functions-of-matrices.md
       - name: measures
         posts:
@@ -36,6 +37,7 @@ tree:
       - name: philosophy
         posts:
           - posts/math/philosophy/mathematics-and-distinguishability.md
+          - posts/math/philosophy/mathematical-abstraction-and-problem-formulation.md
       - name: probability
         posts:
           - posts/math/probability/inequalities.md
@@ -57,6 +59,12 @@ tree:
       - posts/terminal/favourite-tui-tools.md
 
 posts:
+  - file: posts/math/philosophy/mathematical-abstraction-and-problem-formulation.md
+    date: 2026-11-29
+    title: On Mathematical Abstraction and Problem Formulation
+    authors: [sampad]
+    tags: [math, philosophy-of-math, abstraction, problem-solving, attention]
+    summary: A question about attention on graphs leads to reflections on mathematical abstraction, invariance, and the assumptions introduced by a problem's formulation.
   - file: posts/math/linear-algebra/von-neumann-trace-inequality.md
     date: 2026-11-28
     title: Von Neumann’s Trace Inequality
@@ -69,6 +77,12 @@ posts:
     authors: [sampad]
     tags: [math, optimization, linear-algebra, convex-analysis, inverse-problems]
     summary: Sparse PSD matrices, iterative SVD, and structured signal recovery through the geometry of alternating projections.
+  - file: posts/math/linear-algebra/matrices-of-functions.md
+    date: 2026-11-17
+    title: Matrices of Functions and Their Taylor Expansions
+    authors: [sampad]
+    tags: [math, linear-algebra, matrix-valued-functions, tensors, taylor-series, matrix-polynomials]
+    summary: Entrywise Taylor expansions with matrix or tensor coefficients, and their connections to functions of matrices, perturbation theory, and nonlinear eigenproblems.
   - file: posts/math/linear-algebra/tensor-multiplications.md
     date: 2026-11-03
     title: Understanding Tensor Multiplications
@@ -159,7 +173,7 @@ posts:
     title: Gradient Descent
     authors: [sampad]
     tags: [math, linear-algebra, tutorial]
-    summary: Proof of convergence for quadratic objective
+    summary: Convergence for quadratic objectives and the distinction between gradient descent and general fixed-point iteration.
   - file: posts/ai/how-llms-work.md
     date: 2026-06-02
     title: How LLMs Work
