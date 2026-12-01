@@ -103,8 +103,10 @@ research:
     url: https://doi.org/10.1145/3770761.3777313
   - label: Code
     url: https://github.com/neveisa/leap
-  short_description: Built collaborative experiments with analytics, multilingual clients, isolated databases,
-    access controls, and a shared registry; ACM SIGCSE 2026 poster.
+  short_description: Built an open-source platform for live classroom experiments where students call
+    instructor-defined functions remotely and instructors visualize participation, solution strategies,
+    and common errors in real time. Supports reusable labs in optimization, ML, and algorithms,
+    with Python, JavaScript, Julia, C, and C++ clients. Poster published at ACM SIGCSE 2026.
 - id: tensor-imputation
   title: Tensor Methods for Traffic Data Analysis and Imputation
   dates: 2022 - 2025
