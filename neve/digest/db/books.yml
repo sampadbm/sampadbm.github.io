@@ -1,4 +1,18 @@
 readings:
+  - date: 2026-11-30
+    category: [Mathematics, Machine Learning]
+    author: Vugar E. Ismailov
+    title: Ridge Functions and Applications in Neural Networks
+    url: https://www.ams.org/bookpages/surv-263
+    year: 2021
+    tags: [ridge-functions, approximation-theory, neural-networks, kolmogorov-superposition, representation-theorems]
+    notes: |
+      **Chapter 4 reading reminder — Kolmogorov superposition / representation theorem.** Chapter 4, *Generalized ridge functions and linear superpositions* (pp. 111–138), is the place to revisit; start with §4.1, *Representation theorems*.
+
+      **Precise location:** §4.1.1 states the classical Kolmogorov superposition theorem on p. 112, equations (4.2)–(4.3), taking it as a starting point. §4.1.2 (pp. 113–116) develops an extension to arbitrary, possibly discontinuous multivariate functions, culminating in Theorem 4.8 on p. 115. The outer univariate functions in this extension need not be continuous. This is a proof of an extension using the classical theorem, rather than a self-contained proof of the classical continuous theorem.
+
+      In the local PDF, printed pp. 112 and 115 correspond to viewer pages 123 and 126. Published by the American Mathematical Society, *Mathematical Surveys and Monographs*, vol. 263.
+
   - date: 2026-11-28
     category: [Biology, Philosophy of Science]
     author: Thomas F. Hansen, David Houle, Mihaela Pavličev, Christophe Pélabon (editors)

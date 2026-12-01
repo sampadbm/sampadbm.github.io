@@ -977,3 +977,102 @@ An **evolutionary computation** method that decomposes a solution into component
 Introduced by **Potter and De Jong (1994)**, the approach has been used for large-scale function optimization and neural-network training. The central design choices are how to decompose the solution and which collaborators to use during evaluation.
 
 *Source: [Wikipedia: Cooperative coevolution](https://en.wikipedia.org/wiki/Cooperative_coevolution)*
+
+## Ridge Function
+
+A multivariate function that depends on its input through a single scalar projection:
+
+$$
+f(x)=g(a^\top x+b),\qquad x\in\mathbb{R}^d,
+$$
+
+where $g:\mathbb{R}\to\mathbb{R}$ is the **profile function**, $a\in\mathbb{R}^d$ is a direction vector, and $b\in\mathbb{R}$ is a shift. For nonzero $a$, the function is constant on every hyperplane $a^\top x=c$: if $a^\top v=0$, then $f(x+v)=f(x)$. Its variation is therefore one-dimensional even when the input space is high-dimensional.
+
+**Example.** $f(x_1,x_2)=\exp(-(x_1+x_2)^2)$ has a Gaussian profile along the direction $(1,1)$ and stays constant along lines $x_1+x_2=c$, forming a ridge along $x_1+x_2=0$.
+
+Ridge functions appear in **projection pursuit** and **neural networks**: a neuron $\sigma(w^\top x+b)$ is a ridge function, and a shallow network with a linear output combines such functions with different directions and shifts.
+
+*Source: [Wikipedia: Ridge function](https://en.wikipedia.org/wiki/Ridge_function)*
+
+## Kolmogorov n-Width
+
+The smallest worst-case error achievable by approximating a set with a single linear subspace of dimension at most $n$. For a nonempty bounded set $K$ in a normed space $X$,
+
+$$
+d_n(K;X)=\inf_{\substack{V\subseteq X\text{ linear}\\\dim V\leq n}}
+\sup_{x\in K}\inf_{v\in V}\|x-v\|_X.
+$$
+
+Choose one subspace $V$ for the entire set, approximate each $x$ by its closest point in $V$, measure the worst error, then optimize over subspaces. Small $d_n$ means that $K$ lies close to an $n$-dimensional linear space. The widths cannot increase with $n$, and depend on the ambient norm.
+
+**Example.** For the filled ellipse $K=\{(a u,b v):u^2+v^2\leq1\}$ with $a\geq b>0$, Euclidean distance gives $d_1(K;\mathbb{R}^2)=b$: the major-axis line is optimal, and the minor semiaxis is its worst approximation error. Allowing two dimensions gives $d_2=0$.
+
+Kolmogorov widths quantify the limits of approximation by fixed linear subspaces, including reduced-basis models. They measure a worst-case approximation error; **Gaussian Mean Width** instead measures spread through random linear projections.
+
+*Source: [Yu. V. Malykhin — Widths and rigidity (2024), §2.1](https://www.mathnet.ru/php/archive.phtml?jrnid=sm&option_lang=eng&paperid=9958&wshow=paper)*
+
+## Kolmogorov–Nagumo Mean (Quasi-Arithmetic Mean)
+
+A mean obtained by transforming values, taking their arithmetic average, and transforming back. For a continuous strictly monotone function $\varphi:I\to\mathbb{R}$ on an interval $I$,
+
+$$
+M_\varphi(x_1,\ldots,x_m)
+=\varphi^{-1}\!\left(\frac{1}{m}\sum_{i=1}^{m}\varphi(x_i)\right),
+\qquad x_i\in I.
+$$
+
+The weighted version replaces $1/m$ by weights $w_i\geq0$ with $\sum_i w_i=1$. The choice of transform determines the averaging rule: $\varphi(x)=x$ gives the **arithmetic mean**; $\varphi(x)=\log x$ gives the **geometric mean** for positive inputs; and $\varphi(x)=1/x$ gives the **harmonic mean** for positive inputs. More generally, $\varphi(x)=x^p$ gives the power mean of order $p\neq0$ on positive inputs.
+
+For example, transforming $1$ and $9$ with $\log$, averaging, and exponentiating gives $3$, whereas their arithmetic mean is $5$. Replacing $\varphi$ by $a\varphi+b$ with $a\neq0$ leaves the mean unchanged. This is an averaging construction, distinct from both **Kolmogorov n-Width** and **Gaussian Mean Width**.
+
+*Source: [Sbert, Poch, Chen & Elvira — Stochastic Order and Generalized Weighted Mean Invariance (2021), Definition 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8227010/)*
+
+## Projection Pursuit
+
+A method for finding informative low-dimensional projections of high-dimensional data by optimizing a **projection index**. For observations $x_1,\ldots,x_N\in\mathbb{R}^d$, a one-dimensional version searches for
+
+$$
+a^\star\in\operatorname*{arg\,max}_{\|a\|_2=1}
+I(a^\top x_1,\ldots,a^\top x_N),
+$$
+
+where $I$ scores the projected data. The index defines what counts as interesting: variance yields the first principal-component direction, while indices measuring non-Gaussianity can reveal clusters, asymmetry, or other structure. Additional projections seek structure not captured by earlier ones.
+
+**Example.** Two clusters may be separated along a low-variance direction while a perpendicular direction contains large Gaussian noise. PCA can favor the noise direction; an index sensitive to bimodality can favor the direction separating the clusters.
+
+**Connection to ridge functions.** Projection pursuit regression fits an additive model
+
+$$
+\widehat f(x)=\beta_0+\sum_{j=1}^{m}g_j(a_j^\top x),
+$$
+
+learning both projection directions $a_j$ and univariate profiles $g_j$. Each summand is a **Ridge Function**. Exploratory projection pursuit searches for structure in the predictors; the regression version chooses projections and profiles to predict a response. Searching over directions generally requires nonconvex numerical optimization.
+
+*Source: [Wikipedia: Projection pursuit](https://en.wikipedia.org/wiki/Projection_pursuit)*
+
+## Projection Pursuit Regression
+
+A supervised extension of **Projection Pursuit** that predicts a response using a sum of learned **Ridge Functions**:
+
+$$
+y_i=\beta_0+\sum_{j=1}^{m}g_j(a_j^\top x_i)+\varepsilon_i,
+\qquad \|a_j\|_2=1.
+$$
+
+Both the directions $a_j$ and the smooth univariate functions $g_j$ are estimated from data, typically by minimizing squared prediction error. A common fitting procedure adds terms to explain residuals, alternating between smoothing along a projected coordinate and updating its direction. **Backfitting** revisits earlier terms using residuals from all the other terms. The number of terms and smoothing strength control model complexity.
+
+**Example.** The response $y\approx(x_1+x_2)^2$ can be represented by one term with $a=(1,1)/\sqrt{2}$ and $g(t)=2t^2$. Expanding the square reveals an interaction $2x_1x_2$: although PPR is additive in projected coordinates, it can model interactions among the original variables.
+
+PPR learns each profile separately; a conventional shallow neural network usually uses a prescribed activation function. Direction fitting is generally nonconvex, and interpreting several overlapping projections can be difficult.
+
+*Source: [Wikipedia: Projection pursuit regression](https://en.wikipedia.org/wiki/Projection_pursuit_regression)*
+
+## Targeted Projection Pursuit
+
+An interactive form of **Projection Pursuit** in which a user specifies a desired low-dimensional view by moving points in a scatter plot. The method adjusts the projection to bring the displayed data closer to those target positions. The user's visual goal guides the search, rather than a fixed index such as variance or non-Gaussianity.
+
+**Example.** In a plot of gene-expression samples colored by diagnostic class, a user can move groups apart to ask whether a projection of the measured features can separate them. The resulting projection shows how closely that arrangement can be achieved, while its feature weights help identify variables associated with the separation. An arbitrary target arrangement need not be achievable by a linear projection.
+
+Used for exploratory visualization and feature selection. **Projection Pursuit Regression** learns projections to predict observed responses; targeted projection pursuit uses desired plot positions to steer visual exploration.
+
+*Source: [Wikipedia: Targeted projection pursuit](https://en.wikipedia.org/wiki/Targeted_projection_pursuit)*
