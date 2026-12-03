@@ -43,6 +43,7 @@ tree:
           - posts/math/probability/inequalities.md
   - name: reference
     posts:
+      - posts/reference/two-doctorates.md
       - posts/reference/theses.md
       - posts/reference/reading-wishlist.md
       - posts/reference/phenomena.md
@@ -59,6 +60,12 @@ tree:
       - posts/terminal/favourite-tui-tools.md
 
 posts:
+  - file: posts/reference/two-doctorates.md
+    date: 2026-12-02
+    title: Researchers with Two Doctorates
+    authors: [sampad]
+    tags: [reference, academia, phd, education, history-of-science]
+    summary: Researchers who earned two doctorates, with sources and distinctions between separate research degrees, medical doctorates, higher doctorates, and honorary awards.
   - file: posts/math/philosophy/mathematical-abstraction-and-problem-formulation.md
     date: 2026-11-29
     title: On Mathematical Abstraction and Problem Formulation
