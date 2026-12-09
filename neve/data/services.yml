@@ -1,6 +1,9 @@
 services:
   # Workshop identity/affiliation: official annual pages. Reviewer role: user confirmation.
   - role: Reviewer
+    venue: IEEE Intelligent Vehicles Symposium (IV)
+    year: 2027
+  - role: Reviewer
     venue: Machine Learning and the Physical Sciences (ML4PS), independent workshop co-located with NeurIPS
     year: 2026
     url: https://ml4physicalsciences.github.io/2026/
