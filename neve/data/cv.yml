@@ -206,6 +206,8 @@ research:
   title: Project Assistant
   dates: Jun - Jul 2016
   subtitle: Electronics and Communication Engineering · National Institute of Technology Rourkela, India
+  notes:
+  - 'Supervisor: Debiprasad P Acharya'
   bullets:
   - Developed embedded system for vehicle monitoring in open cast mines where GPS signal is available
     but cellular network is unavailable/unreliable
@@ -246,6 +248,8 @@ industry:
   title: Machine Learning Research Intern
   dates: June - August 2021
   subtitle: General Motors
+  notes:
+  - 'Supervisor: Dr. Fan Bai'
   bullets:
   - Developed subspace-informed CP and Tucker tensor models for urban traffic prediction.
   - Used Uber Movement and Beijing Taxi datasets; applied topic modeling to discover functional city regions
