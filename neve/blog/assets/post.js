@@ -506,6 +506,8 @@ function enableBookmarks() {
 async function loadBookmarksView(container, config) {
     const { source, key = 'bookmarks', sort = true } = config;
     const noun = config.noun || key;
+    const isTools = key === 'tools';
+    container.classList.toggle('tools-collection', isTools);
     try {
         const response = await fetch(source, { cache: 'no-cache' });
         if (!response.ok) throw new Error(`Failed to load ${source}`);
@@ -547,17 +549,19 @@ async function loadBookmarksView(container, config) {
             html += `<ul class="bookmarks-list">`;
             groups[cat].forEach(b => {
                 const tags = b.tags || [];
+                const tagHTML = tags.length
+                    ? ` <span class="bookmark-tags" aria-label="Tags">${tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</span>`
+                    : '';
                 const searchData = [b.title, b.description, b.details, cat, ...tags].join(' ').toLowerCase();
                 html += `<li class="bookmark-item" data-search="${escapeHtml(searchData)}">`;
                 html += b.url
                     ? `<a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="bookmark-link">${escapeHtml(b.title)}</a>`
                     : `<strong class="bookmark-link">${escapeHtml(b.title)}</strong>`;
+                if (isTools) html += tagHTML;
                 if (b.description) {
                     html += ` <span class="bookmark-desc">— ${escapeHtml(b.description)}</span>`;
                 }
-                if (tags.length) {
-                    html += ` <span class="bookmark-tags">${tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</span>`;
-                }
+                if (!isTools) html += tagHTML;
                 // Optional long description (markdown), collapsed by default
                 if (b.details) {
                     html += `<details class="bookmark-details"><summary>more</summary>`;

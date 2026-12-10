@@ -2,148 +2,203 @@ tools:
   - title: rovr
     category: File Management & Navigation
     description: a terminal file manager
+    tags: [tui, file-management]
 
   - title: clipse
     category: File Management & Navigation
     description: clipboard manager in the terminal
+    tags: [tui, clipboard]
 
   - title: dawn
     category: Editing & Writing
     description: a terminal markdown editor with LaTeX rendering
+    tags: [terminal, markdown, writing, latex]
 
   - title: tangent / apostrophe
     category: Editing & Writing
     description: markdown editor with LaTeX support and organizing thinking notes
+    tags: [desktop, markdown, writing, notes]
 
   - title: mcat
     category: Editing & Writing
     description: cat on steroids, with support for all filetypes
+    tags: [cli, file-viewing]
 
   - title: espanso
     category: Editing & Writing
     description: a cross-platform text expander written in Rust
+    tags: [desktop, text-expansion, productivity]
 
   - title: edamame
     category: Editing & Writing
     description: a terminal markdown editor that stays rendered while you edit, with inline images, Mermaid diagrams, LaTeX math, and cell-by-cell table editing
     url: "https://github.com/mijowi/edamame"
+    tags: [tui, markdown, writing, latex]
 
   - title: presenterm / kyma
     category: Presentations
     description: markdown-based presentations with LaTeX/Typst support
+    tags: [terminal, presentations, markdown]
 
   - title: cobib / papis / bibiman / bibman
     category: Bibliography
     description: terminal bibliography managers (Python-based)
+    tags: [terminal, research, bibliography]
 
   - title: crush
     category: Development
     description: terminal-based AI coding IDE by Charm (supports all models, like Cursor)
+    tags: [tui, ai, agents, development]
 
   - title: Claude / antigravity / cursor
     category: Development
     description: AI coding agents
+    tags: [ai, agents, development]
 
   - title: OpenResearch
     category: Development
     description: a local research workspace with a CLI and desktop app for AI agents to review literature, run experiments, and track results
     url: https://github.com/alphaXiv/OpenResearch
-    tags: [ai, research, agents]
+    tags: [cli, desktop, ai, research, agents]
+
+  - title: OpenScience — Synthetic Sciences
+    category: Development
+    description: an open-source AI research workbench with desktop, browser, and CLI interfaces for reviewing literature, running code and experiments, and recording results
+    url: https://github.com/synthetic-sciences/OpenScience
+    details: |
+      Website and documentation: [openscience.sh](https://www.openscience.sh/).
+    tags: [cli, desktop, web, ai, research, agents, scientific-computing]
+
+  - title: AIPOCH Open-Science
+    category: Development
+    description: a local AI research workbench with flexible model backends, extensible skills, MCP tools, Python/R execution, and portable .science research packages
+    url: https://github.com/aipoch/open-science
+    tags: [desktop, ai, research, agents, reproducible-research]
+
+  - title: ClaudePrism
+    category: Development
+    description: a desktop scientific writing workspace with Claude assistance, local LaTeX compilation, integrated Python environments, scientific skills, and Zotero citation management
+    url: https://github.com/delibae/claude-prism
+    tags: [desktop, ai, research, writing, latex, python, bibliography]
 
   - title: codesnap
     category: Development
     description: take screenshots of code
+    tags: [development, screenshots]
 
   - title: bin
     category: Development
     description: effortless binary install
+    tags: [cli, development, package-management]
 
   - title: octotype / smassh
     category: Productivity
     description: typing trainers on the terminal
+    tags: [tui, typing, learning]
 
   - title: clavirio
     category: Productivity
     description: a terminal typing tutor with an on-screen keyboard, built-in lessons, and session logging
+    tags: [terminal, typing, learning]
 
   - title: podliner
     category: Productivity
     description: listen to podcasts in the terminal
+    tags: [terminal, audio, podcasts]
 
   - title: jotl
     category: Productivity
     description: battery monitor
+    tags: [system-monitoring, battery]
 
   - title: spotatui
     category: Productivity
     description: a Spotify player for the terminal
+    tags: [tui, audio, music]
 
   - title: cliamp
     category: Productivity
     description: a retro terminal music player inspired by Winamp, with local and streaming playback, playlists, a spectrum visualizer, and an equalizer
+    tags: [tui, audio, music]
 
   - title: soundcli
     category: Productivity
     description: download and organize music from YouTube, SoundCloud, and Spotify playlists for offline playback in a keyboard-driven terminal UI
+    tags: [terminal, audio, music, downloads]
 
   - title: mdl
     category: Productivity
     description: interactive playlist and album downloader that pulls tracks from Spotify, Apple Music, Tidal, Deezer, SoundCloud, Bandcamp and more as YouTube audio, with parallel downloads and a choice of format and bitrate
+    tags: [terminal, audio, music, downloads]
 
   - title: oxycards
     category: Productivity
     description: terminal quiz cards written in markdown, with flashcard, multiple-choice, multiple-answer, fill-in-the-blank, and ordering card types
     url: "https://github.com/BrookJeynes/oxycards"
+    tags: [terminal, learning, flashcards, markdown]
 
   - title: nyxt / qute
     category: Browsing
     description: keyboard-driven browsers
+    tags: [desktop, browsing, keyboard-driven]
 
   - title: monitui
     category: System & Networking
     description: terminal system monitor
+    tags: [tui, system-monitoring]
 
   - title: tuios
     category: System & Networking
     description: terminal multiplexer OS
+    tags: [tui, terminal, multiplexer]
 
   - title: ssm
     category: System & Networking
     description: simple SSH manager
+    tags: [ssh, networking]
 
   - title: clipssh
     category: System & Networking
     description: transfer clipboard screenshots to remote SSH servers, so you can paste images into AI coding tools over SSH
+    tags: [ssh, networking, clipboard, development]
 
   - title: wifitui
     category: System & Networking
     description: WiFi manager
+    tags: [tui, networking, wifi]
 
   - title: mdns-scanner
     category: System & Networking
     description: mDNS network scanner
+    tags: [networking, service-discovery]
 
   - title: mdns-browser
     category: System & Networking
     description: terminal mDNS/Bonjour service browser with split-pane view and real-time discovery
+    tags: [terminal, networking, service-discovery]
 
   - title: shair
     category: System & Networking
     description: zero-config local network file transfer via mDNS discovery (like AirDrop for the terminal)
+    tags: [terminal, networking, file-transfer]
 
   - title: lazyrsync
     category: System & Networking
     description: a terminal UI for rsync with reusable profiles, a structured diff preview before each transfer, and live progress with cancellation
     url: https://github.com/westpoint-io/lazyrsync
+    tags: [tui, file-transfer, backup]
 
   - title: caligula
     category: System & Networking
     description: user-friendly TUI for imaging disks (modern dd alternative with validation)
+    tags: [tui, disk-imaging, system-administration]
 
   - title: bottles
     category: System & Networking
     description: run Windows software on Linux
+    tags: [desktop, linux, windows-compatibility]
 
   - title: gendesk
     category: System & Networking
     description: generate .desktop files for Linux apps
+    tags: [cli, linux, desktop-integration]
